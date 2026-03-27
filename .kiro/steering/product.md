@@ -46,7 +46,7 @@ Kiro 에이전트
 | viewer.html (Shadow DOM) | build-viewer.js | 발표, 공유, 배포 |
 | PDF | Playwright 캡처 | 인쇄, 오프라인 |
 | PPTX | Playwright + pptxgenjs | 레거시 호환 |
-| MP4 | Remotion | 영상 콘텐츠 |
+| MP4 | Remotion | 영상 콘텐츠 (로컬 전용) |
 
 ## 핵심 구성 요소
 
@@ -67,6 +67,8 @@ Kiro가 직접 작성하는 `slide-*.html` 파일. 각 슬라이드는 독립적
 
 ### Remotion (영상 출력 vertical)
 
+> ⚠️ `remotion/` 디렉토리는 `.gitignore` 처리되어 있습니다. 로컬 전용 파이프라인이며, git clone 후 별도 설정이 필요합니다.
+
 프레젠테이션 영상(MP4) 생성 전용. 상위 법령: `remotion-video.md`
 - Remotion Studio로 프레임 단위 편집
 - 발표 녹화본, 소셜 미디어 클립 등
@@ -76,6 +78,8 @@ Kiro가 직접 작성하는 `slide-*.html` 파일. 각 슬라이드는 독립적
 
 레거시 서브모듈은 제거되었습니다. 핵심 스크립트는 `scripts/` 디렉토리에 존재합니다:
 - `build-viewer.js` — viewer.html 빌드 (Shadow DOM 모드)
-- `deck2pdf.js` — PDF 내보내기 (Playwright + pdf-lib)
 - `validate-slides.js` — Playwright 기반 슬라이드 검증
-- `deck2pptx.js` — PPTX 변환 (Playwright + pptxgenjs)
+- `deck2pdf.js` — 간이 PDF 내보내기 (Playwright + pdf-lib)
+- `deck2pptx.js` — 간이 PPTX 변환 (Playwright + pptxgenjs)
+- `html2pdf.js` — 고급 PDF 내보내기 (해상도 프리셋, 프레임 감지)
+- `html2pptx.js` — 고급 PPTX 내보내기 (해상도 프리셋, 프레임 감지)

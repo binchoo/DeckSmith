@@ -15,6 +15,9 @@
 - `pdf-lib` — PDF 조작
 
 ### 영상 출력 (remotion/)
+
+> ⚠️ `remotion/` 디렉토리는 `.gitignore` 처리되어 있습니다. 로컬 전용이며, git clone 후 별도 설정이 필요합니다.
+
 - `remotion` 4.0.x — 프레임 기반 영상 프레임워크
 - `@remotion/cli` — Studio, render, still
 - `react` 18, `react-dom` 18

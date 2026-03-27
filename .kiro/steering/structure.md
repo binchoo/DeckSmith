@@ -5,7 +5,14 @@
 ```
 DeckSmith/                    ← 루트 (npm workspaces)
 ├── cli/                      통합 CLI (new-deck, preview, export)
-├── decks/                    프레젠테이션 덱 (프로젝트별 디렉토리)
+├── src/                      공유 라이브러리 (경로 해석, 내보내기 엔진)
+│   ├── resolve.js            경로 해석 (템플릿·테마·스크립트 탐색)
+│   ├── figma.js              Figma 연동
+│   ├── html2pptx.cjs         PPTX 변환 엔진
+│   ├── export-resolution.cjs 내보내기 해상도 프리셋
+│   ├── image-contract.js     이미지 계약 (크기·포맷 검증)
+│   └── pptx-raster-export.cjs PPTX 래스터 내보내기
+├── decks/                    프레젠테이션 덱 (프로젝트별, .gitignore)
 │   └── <deck-name>/
 │       ├── deck.json         메타데이터 (mode, theme, animations)
 │       ├── slide-*.html      슬라이드 HTML (소스 오브 트루스)
@@ -16,16 +23,20 @@ DeckSmith/                    ← 루트 (npm workspaces)
 │   ├── animations/           CSS 애니메이션 라이브러리
 │   ├── brands/               브랜드별 디자인 가이드 + 에셋
 │   ├── transitions/          슬라이드 간 전환 효과
-│   └── components/           재사용 HTML 컴포넌트
+│   └── components/           재사용 HTML 컴포넌트 (예약됨, 미구현)
 ├── scripts/                  빌드 스크립트
 │   ├── build-viewer.js       viewer.html 빌드 (--mode shadow)
 │   ├── validate-slides.js    슬라이드 검증
-│   ├── deck2pdf.js            PDF 내보내기 (Playwright + pdf-lib)
-│   ├── deck2pptx.js           PPTX 내보내기 (Playwright + pptxgenjs)
+│   ├── deck2pdf.js           간이 PDF 내보내기 (Playwright + pdf-lib)
+│   ├── deck2pptx.js          간이 PPTX 내보내기 (Playwright + pptxgenjs)
+│   ├── html2pdf.js           고급 PDF 내보내기 (해상도 프리셋, 프레임 감지)
+│   └── html2pptx.js          고급 PPTX 내보내기 (해상도 프리셋, 프레임 감지)
 ├── templates/                슬라이드 템플릿
+│   └── custom/               사용자 정의 템플릿 (프로젝트별 오버라이드)
+├── docs/                     데모 이미지, 영상, 이슈 리포트
 ├── deploy/                   배포 프로바이더 (법령: deploy.md)
 │   └── awscf/                S3 + CloudFront 배포
-└── remotion/                 영상 출력 전용 (법령: remotion-video.md)
+└── remotion/                 영상 출력 전용 (.gitignore, 로컬 전용; 법령: remotion-video.md)
 ```
 
 ## CLI 명령어
@@ -44,7 +55,7 @@ node scripts/build-viewer.js --slides-dir decks/my-talk --mode shadow
 npm run deck:export -- my-talk --format pdf
 npm run deck:export -- my-talk --format pptx
 
-# 영상 렌더링 (Remotion)
+# 영상 렌더링 (로컬 전용, remotion/ 디렉토리 필요)
 npx remotion render remotion/src/index.ts SlideDeck out/deck.mp4 --public-dir=remotion/public
 
 # 배포

@@ -47,7 +47,7 @@ Kiro 에이전트가 프레젠테이션을 제작할 때 따르는 역할과 절
 # Shadow DOM 뷰어 빌드
 node scripts/build-viewer.js --slides-dir decks/<deck-name> --mode shadow
 
-# 영상 렌더링 (TSX 변환 후)
+# (선택) 영상 렌더링 — remotion/ 디렉토리가 로컬에 존재할 때만 실행
 npx remotion render remotion/src/index.ts SlideDeck decks/<deck-name>/<deck-name>.mp4 --public-dir=remotion/public
 ```
 
