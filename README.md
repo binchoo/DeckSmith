@@ -190,7 +190,7 @@ DeckSmith/
 ├── templates/            슬라이드 템플릿
 ├── deploy/
 │   └── awscf/            하위 시행령 (S3 + CloudFront 배포)
-└── remotion/             영상 출력 (Remotion 4.x)
+└── docs/                 데모 이미지, 영상
 ```
 
 ## 전제 조건
