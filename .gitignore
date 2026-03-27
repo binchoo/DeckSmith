@@ -7,3 +7,4 @@ node_modules/
 .DS_Store
 .viewer-tmp/
 remotion/
+shared/brands/aws/assets/
