@@ -1,0 +1,71 @@
+/* shared/animations/index.css
+   슬라이드 HTML에서 <link>로 참조하는 공용 애니메이션 라이브러리.
+   "샤하고 빵한" 트랜지션 — 빠른 등장 + 탄성 오버슈트.
+*/
+
+/* ── 기본 진입 ── */
+@keyframes fade-in  { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(40pt) } to { opacity: 1; transform: translateY(0) } }
+@keyframes slide-left { from { opacity: 0; transform: translateX(60pt) } to { opacity: 1; transform: translateX(0) } }
+@keyframes scale-pop { from { opacity: 0; transform: scale(.85) } to { opacity: 1; transform: scale(1) } }
+
+/* ── 강조 ── */
+@keyframes punch {
+  0%   { transform: scale(1) }
+  40%  { transform: scale(1.12) }
+  70%  { transform: scale(.97) }
+  100% { transform: scale(1) }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0) }
+  20%      { transform: translateX(-6pt) }
+  40%      { transform: translateX(6pt) }
+  60%      { transform: translateX(-3pt) }
+  80%      { transform: translateX(3pt) }
+}
+
+/* ── 유틸리티 클래스 ── */
+.anim-fade    { animation: fade-in   .5s ease-out both }
+.anim-up      { animation: slide-up  .5s cubic-bezier(.22,1,.36,1) both }
+.anim-left    { animation: slide-left .5s cubic-bezier(.22,1,.36,1) both }
+.anim-pop     { animation: scale-pop .4s cubic-bezier(.34,1.56,.64,1) both }
+.anim-punch   { animation: punch    .45s ease both }
+.anim-shake   { animation: shake    .4s ease both }
+
+/* 딜레이 헬퍼 — .d1 ~ .d8 (100ms 단위) */
+.d1 { animation-delay: .1s }
+.d2 { animation-delay: .2s }
+.d3 { animation-delay: .3s }
+.d4 { animation-delay: .4s }
+.d5 { animation-delay: .5s }
+.d6 { animation-delay: .6s }
+.d7 { animation-delay: .7s }
+.d8 { animation-delay: .8s }
+
+/* ── 방향별 진입 ── */
+@keyframes slide-right { from { opacity: 0; transform: translateX(-60pt) } to { opacity: 1; transform: translateX(0) } }
+.anim-right   { animation: slide-right .5s cubic-bezier(.22,1,.36,1) both }
+
+/* ── clip-path 리빌 ── */
+@keyframes reveal-right { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+@keyframes reveal-left  { from { clip-path: inset(0 0 0 100%) } to { clip-path: inset(0) } }
+.anim-reveal-right { animation: reveal-right .8s cubic-bezier(.22,1,.36,1) both }
+.anim-reveal-left  { animation: reveal-left  .8s cubic-bezier(.22,1,.36,1) both }
+
+/* ── 선/바 성장 ── */
+@keyframes grow-x { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.anim-grow-x { transform-origin: left; animation: grow-x .4s ease-out both }
+
+/* ── 무한 펄스 글로우 ── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,153,255,.4) }
+  50%      { box-shadow: 0 0 0 8pt rgba(0,153,255,.1) }
+}
+.anim-pulse { animation: pulse-glow 2s ease-in-out infinite }
+
+/* ── 둥둥 떠다니기 (유령 효과) ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0) }
+  50%      { transform: translateY(-12pt) }
+}
+.anim-float { animation: float 3s ease-in-out infinite }

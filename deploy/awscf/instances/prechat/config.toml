@@ -1,0 +1,11 @@
+[aws]
+profile = "prechat"
+region = "ap-northeast-2"
+
+[s3]
+bucket = "slide-decks-prechat"
+prefix = ""
+
+[cloudfront]
+distribution_id = "E1EHUQLR7THJJ6"
+domain = "d1m0s0nu5k3s68.cloudfront.net"

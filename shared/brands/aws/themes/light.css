@@ -1,0 +1,10 @@
+/* AWS Anchor Light 테마 */
+:root {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F9F9FB;    /* Gray 100 */
+  --bg-elevated: #F3F3F7;     /* Gray 200 */
+  --text-primary: #161D26;    /* Gray 850 */
+  --text-secondary: #656871;  /* Gray 600 */
+  --accent: #006CE0;          /* Blue 600 */
+  --border: #DEDEE3;          /* Gray 300 */
+}

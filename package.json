@@ -1,0 +1,21 @@
+{
+  "name": "slide-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTML 기반 프로덕션 프레젠테이션 — 정적 슬라이드(slides-grab) + 모션 영상(remotion)",
+  "type": "module",
+  "scripts": {
+    "deck:new": "node cli/new-deck.js",
+    "deck:preview": "node cli/preview.js",
+    "deck:export": "node cli/export.js",
+    "slides:edit": "cd slides-grab && npx slides-grab edit",
+    "slides:pdf": "cd slides-grab && npx slides-grab pdf",
+    "slides:pptx": "cd slides-grab && npx slides-grab convert",
+    "motion:preview": "cd remotion && npx remotion preview",
+    "motion:render": "cd remotion && npx remotion render"
+  },
+  "workspaces": [
+    "slides-grab",
+    "remotion"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "accessibility.signalOptions.volume": 100,
+    "accessibility.signals.chatRequestSent": {
+        "sound": "on"
+    },
+    "accessibility.signals.chatUserActionRequired": {
+        "sound": "on"
+    },
+    "accessibility.signals.editsUndone": {
+        "sound": "on"
+    },
+    "html.autoClosingTags": false
+}

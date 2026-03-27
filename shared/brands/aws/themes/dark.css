@@ -1,0 +1,10 @@
+/* AWS Anchor Dark 테마 */
+:root {
+  --bg-primary: #161D26;      /* Gray 850 */
+  --bg-secondary: #1B232D;    /* Gray 800 */
+  --bg-elevated: #232B37;     /* Gray 750 */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B4B4BB;  /* Gray 400 */
+  --accent: #0099FF;          /* Blue 500 */
+  --border: #333843;          /* Gray 700 */
+}

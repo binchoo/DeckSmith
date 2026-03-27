@@ -1,0 +1,38 @@
+/* shared/transitions/index.css
+   슬라이드 간 전환 효과.
+   브라우저 프리뷰 / Remotion 영상 양쪽에서 사용 가능.
+*/
+
+/* ── 페이지 전환 래퍼 ── */
+.transition-container {
+  position: relative;
+  width: 720pt; height: 405pt;
+  overflow: hidden;
+}
+
+/* 슬라이드 진입/퇴장 */
+.slide-enter        { animation: t-enter .6s cubic-bezier(.22,1,.36,1) both }
+.slide-exit         { animation: t-exit  .4s ease-in both }
+.slide-enter-zoom   { animation: t-zoom-in .5s cubic-bezier(.34,1.56,.64,1) both }
+
+@keyframes t-enter {
+  from { opacity: 0; transform: translateX(100%) }
+  to   { opacity: 1; transform: translateX(0) }
+}
+@keyframes t-exit {
+  from { opacity: 1; transform: translateX(0) }
+  to   { opacity: 0; transform: translateX(-30%) }
+}
+@keyframes t-zoom-in {
+  from { opacity: 0; transform: scale(.7) }
+  to   { opacity: 1; transform: scale(1) }
+}
+
+/* 커튼 와이프 */
+.wipe-right {
+  animation: wipe-r .6s cubic-bezier(.77,0,.18,1) both;
+}
+@keyframes wipe-r {
+  from { clip-path: inset(0 100% 0 0) }
+  to   { clip-path: inset(0 0 0 0) }
+}
