@@ -98,7 +98,7 @@ WCAG 2.1 AA 준수 필수.
 - 보조 서체: Amazon Ember Mono (아이브로우, 캡션, 코드 느낌의 표현적 사용)
 - Ember Modern 사용 금지
 
-### slides-grab 매핑
+### DeckSmith 매핑
 
 로컬에 Amazon Ember 폰트가 설치되어 있으므로 Ember를 우선 사용하고, Pretendard를 폴백으로 둡니다.
 
@@ -112,15 +112,21 @@ font-family: 'Amazon Ember Mono', 'Pretendard', monospace;
 
 ### 타입 계층
 
-| 역할 | 서체 | 굵기 | 케이스 |
-|------|------|------|--------|
-| Eyebrow | Mono | Regular | UPPERCASE |
-| Headline | Display | Regular (bold 아님) | Sentence case |
-| Subhead | Display | Regular 또는 Bold | Sentence case |
-| Body | Display | Regular | Sentence case |
-| CTA | Display | Medium | Sentence case |
-| Caption | Mono | Regular | UPPERCASE |
-| Tag | Display | Medium | UPPERCASE |
+| 역할 | 서체 | 굵기 | 케이스 | 크기 (pt) | 비고 |
+|------|------|------|--------|-----------|------|
+| Eyebrow | Mono | Regular | UPPERCASE | 9–10 | 섹션 라벨 |
+| Headline (H1) | Display | Regular | Sentence | 36–48 | 표지 타이틀 |
+| Section Title (H2) | Display | Regular | Sentence | 28–36 | 슬라이드 내 주제목. 시인성 최우선 |
+| Subhead (H3) | Display | Regular/Bold | Sentence | 18–22 | 카드/섹션 소제목 |
+| Body | Display | Regular | Sentence | 12–14 | 본문 텍스트 |
+| Body Small | Display | Regular | Sentence | 10–11 | 보조 설명 |
+| CTA | Display | Medium | Sentence | 14–16 | 버튼/링크 |
+| Caption | Mono | Regular | UPPERCASE | 8–9 | 푸터, 메타 정보 |
+| Tag | Display | Medium | UPPERCASE | 9–10 | 라벨, 배지 |
+
+> Section Title(H2)은 슬라이드에서 가장 먼저 눈에 들어오는 텍스트입니다.
+> 최소 28pt 이상을 유지하여 발표 환경(프로젝터, 모니터 공유)에서의 시인성을 확보합니다.
+> 현재 22pt로 작성된 슬라이드는 28pt 이상으로 상향 조정이 필요합니다.
 
 ### 굵기/케이스/정렬/행간 규칙
 - 헤드라인: Bold 금지, ALL CAPS 금지 (Eyebrow/Caption/Tag만 가능)
@@ -328,6 +334,31 @@ const awsChartColors = {
 - 일러스트 애니메이션 금지
 - 과도한 클로즈업으로 추상화 금지
 
+### AI 생성 애셋 (상위 법령 `.kiro/steering/brand-design.md` 준용)
+
+상위 법령의 "커스텀 브랜드 애셋 생성" 조항에 따라 멀티모달 LLM 이미지 생성을 활용할 수 있으나, AWS 공식 브랜드 특성상 아래와 같이 범위를 제한합니다.
+
+| 용도 | 허용 여부 | 비고 |
+|------|----------|------|
+| 배경 패턴/텍스처 | ✅ | AWS 팔레트 색상만 사용. `assets/patterns/` 스타일(Abstract/Code/Modular)과 톤 일관성 유지 |
+| 추상적 그래픽 요소 | ✅ | 기하학적 패턴, 그래디언트 오버레이. AWS 색상 조합 원칙 준수 |
+| 아이콘/심볼 | ✅ | AWS 데이터 시각화 스타일(얇은 선, 둥근 모서리)과 일관성 유지 |
+| 일러스트레이션 | ❌ | AWS 브랜드 일러스트는 Design Portal 라이브러리만 사용 (하위 법령 우선) |
+| 로고 생성/변형 | ❌ | 상위 법령 동일 |
+| 실존 인물/제품 사진 | ❌ | 상위 법령 동일 |
+
+> lex specialis(특별법 우선): AWS 일러스트레이션 제작 금지 규칙은 AWS 공식 브랜드 가이드라인에서 유래하므로, 상위 법령의 일반적 허용보다 우선합니다. 배경 패턴·추상 그래픽·아이콘은 일러스트레이션에 해당하지 않으므로 상위 법령대로 허용합니다.
+
+### 생성 규칙 (상위 법령 준용)
+
+상위 법령 `.kiro/steering/brand-design.md`의 생성 규칙 5개 항목을 그대로 적용합니다:
+
+1. AWS 팔레트 색상만 사용 (섹션 1 참조)
+2. 생성 이미지는 덱의 `assets/` 디렉토리에 저장 (파일명: `gen-<용도>-<번호>.png`)
+3. 해상도: 배경 1920×1080, 아이콘 256×256 이상
+4. `slide-outline.md`에 출처를 `[AI 생성]`으로 명시
+5. 생성 이미지 위 텍스트 배치 시 접근성 대비 규칙 동일 적용
+
 ---
 
 ## 8. 패턴/그래픽 요소
@@ -371,14 +402,40 @@ const awsChartColors = {
 
 ## 9. 테마
 
-`../themes/` 디렉토리에 slides-grab CSS 변수(`:root`) 형식의 테마 파일이 있습니다.
+`../themes/` 디렉토리에 CSS 변수(`:root`) 형식의 테마 파일이 있습니다.
 
 | 파일 | 용도 |
 |------|------|
 | `../themes/dark.css` | Gray 850 배경 기반 Anchor Dark |
 | `../themes/light.css` | White 배경 기반 Anchor Light |
 
-slides-grab의 `themes/` 디렉토리에 복사하거나 직접 참조하여 사용합니다.
+`themes/` 디렉토리에 복사하거나 직접 참조하여 사용합니다.
+
+### 커스텀 변형 (Variant)
+
+공식 테마 외에 덱 수준에서 커스텀 색상 체계를 적용할 수 있습니다.
+변형은 브랜드 accent 색상(예: Purple 500)을 핵심으로 유지하면서, 배경/카드/보더를 자유롭게 재정의합니다.
+
+예시: `aws-anchor-bright-purple` 변형
+- 배경: `#FFF8F5` (크림/연주황 베이스)
+- 그래디언트: 연주황 `#FFE8D6` → 연분홍 `#FFD6E0` → 연보라 `#E8D5FF`
+- 카드: `#FFFFFF` + `box-shadow`
+- 보더: `#E8DFD8`
+- accent: `#7C3AED` / `#A855F7` (Kiro 보라)
+- 로고: 다크 변형 (`AWS_logo_RGB_1c_Dark.svg` 또는 `Gray850`)
+
+변형을 사용하는 덱은 `deck.json`의 `theme` 필드에 변형명을 기록합니다.
+
+적용 방식:
+- `themes/` 디렉토리에 CSS 파일로 정식 등록 (예: `bright-purple.css`)
+- 또는 슬라이드 인라인 스타일로 직접 적용 (CSS 파일 없이도 가능)
+
+변형 불변 규칙 (상위 법령 준수):
+- 타이포그래피: Amazon Ember Display/Mono 사용, 헤드라인 Regular(400), eyebrow/caption Mono+UPPERCASE
+- 접근성: 텍스트-배경 대비 WCAG 2.1 AA 준수 (본문 4.5:1, 대형 텍스트 3:1)
+- 로고: 배경 밝기에 따라 올바른 변형 자동 선택 (밝은 배경 → Gray850, 어두운 배경 → White)
+
+비주얼 QA 시 공식 배경색 규칙(B1) 대신 변형 고유 색상 체계를 기준으로 판정합니다.
 
 ---
 
@@ -390,7 +447,7 @@ slides-grab의 `themes/` 디렉토리에 복사하거나 직접 참조하여 사
 
 | # | 항목 | 판정 기준 |
 |---|------|----------|
-| B1 | 배경색 | Gray 850 `#161D26` 또는 White `#FFFFFF`만 사용 |
+| B1 | 배경색 | 공식 테마: Gray 850 `#161D26` 또는 White `#FFFFFF`. 커스텀 변형(variant): `deck.json`의 `theme`에 명시된 변형 고유 배경색 허용 |
 | B2 | 팔레트 준수 | 모든 색상이 AWS 공식 팔레트에 포함 |
 | B3 | 폰트 | Amazon Ember Display/Mono (또는 Pretendard 폴백) |
 | B4 | 헤드라인 굵기 | Regular (400) 사용, Bold 금지 |

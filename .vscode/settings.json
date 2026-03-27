@@ -9,5 +9,6 @@
     "accessibility.signals.editsUndone": {
         "sound": "on"
     },
-    "html.autoClosingTags": false
+    "html.autoClosingTags": false,
+    "typescript.autoClosingTags": false
 }

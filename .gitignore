@@ -1,3 +1,8 @@
 decks/
 !decks/.gitkeep
 node_modules/
+.env
+.env.*
+*.key
+.DS_Store
+.viewer-tmp/

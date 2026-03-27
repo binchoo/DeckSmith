@@ -1,21 +1,22 @@
 {
-  "name": "slide-tools",
-  "version": "1.0.0",
+  "name": "decksmith",
+  "version": "2.0.0",
   "private": true,
-  "description": "HTML 기반 프로덕션 프레젠테이션 — 정적 슬라이드(slides-grab) + 모션 영상(remotion)",
+  "description": "Kiro e2e 프레젠테이션 파이프라인 — HTML 슬라이드 + Shadow DOM 뷰어 + Remotion 영상",
   "type": "module",
   "scripts": {
     "deck:new": "node cli/new-deck.js",
     "deck:preview": "node cli/preview.js",
     "deck:export": "node cli/export.js",
-    "slides:edit": "cd slides-grab && npx slides-grab edit",
-    "slides:pdf": "cd slides-grab && npx slides-grab pdf",
-    "slides:pptx": "cd slides-grab && npx slides-grab convert",
-    "motion:preview": "cd remotion && npx remotion preview",
-    "motion:render": "cd remotion && npx remotion render"
+    "build:viewer": "node scripts/build-viewer.js --mode shadow",
+    "validate": "node scripts/validate-slides.js",
+    "motion:studio": "npx remotion studio remotion/src/index.ts --public-dir=remotion/public",
+    "motion:render": "npx remotion render remotion/src/index.ts SlideDeck --public-dir=remotion/public"
   },
   "workspaces": [
-    "slides-grab",
     "remotion"
-  ]
+  ],
+  "dependencies": {
+    "@google/genai": "^1.46.0"
+  }
 }

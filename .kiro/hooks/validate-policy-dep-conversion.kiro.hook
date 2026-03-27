@@ -10,6 +10,6 @@
     "type": "askAgent",
     "prompt": "Kiro 가 이번 턴에 harness 구조를 정의했을 경우, 최상위 프로토콜이 .kiro/steering 에 상위 법령으로 작성되고, 관련된 하위 지원 퍼실리티 디렉토리에 하위 실행령이 작성되었는지 점검한다.\n\n조치 사항:\n(1) 하위에서 관찰된 개념이 상위 개념에 반영되어야 할 경우, 별개 kiro-cli 에 위임하여 적정성을 검토한 후, 스스로 머지한다.\n(2) 상위 개념이 하위 개념에 전파되지 못한 경우 수정 조치한다."
   },
-  "workspaceFolderName": "slide-tools",
+  "workspaceFolderName": "decksmith",
   "shortName": "validate-policy-dep-conversion"
 }

@@ -77,10 +77,13 @@ if [[ -d "$DECK_DIR/assets" ]]; then
   cp -r "$DECK_DIR/assets/"* "$STAGING/$DECK_NAME/assets/" 2>/dev/null || true
 fi
 
-# 4) viewer.html → index.html (경로 리라이트)
+# 4) viewer.html → index.html
 if [[ -f "$DECK_DIR/viewer.html" ]]; then
+  # Shadow DOM 방식 감지: attachShadow 가 있으면 자기 완결적 → 그대로 복사
+  if grep -q 'attachShadow' "$DECK_DIR/viewer.html"; then
+    cp "$DECK_DIR/viewer.html" "$STAGING/$DECK_NAME/index.html"
   # srcdoc 방식 감지: srcdoc= 가 있으면 에셋 경로만 리라이트
-  if grep -q 'srcdoc=' "$DECK_DIR/viewer.html"; then
+  elif grep -q 'srcdoc=' "$DECK_DIR/viewer.html"; then
     # srcdoc 인라인 방식: slide 참조는 건드리지 않고 shared CSS 경로만 리라이트
     # srcdoc 안에서는 " 가 &quot; 로 이스케이프되어 있으므로 양쪽 패턴 모두 처리
     sed \

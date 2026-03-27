@@ -1,6 +1,6 @@
-# slides-grab 에이전트 가이드
+# 에이전트 가이드
 
-slides-grab 프로젝트에는 두 개의 전문 에이전트 역할이 정의되어 있습니다.
+Kiro 에이전트가 프레젠테이션을 제작할 때 따르는 역할과 절차입니다.
 
 ## Organizer Agent (구조 정리 에이전트)
 
@@ -36,17 +36,19 @@ slides-grab 프로젝트에는 두 개의 전문 에이전트 역할이 정의�
 ### 출력 형식
 `slide-outline.md`에 다음 포함:
 - 프레젠테이션 개요 (목적, 청중, 시간, 슬라이드 수)
-- Executive Summary
-- 목차
-- 핵심 데이터 요약
+- Executive Summary, 목차, 핵심 데이터 요약
 - 디자인 가이드 (색상, 폰트, 톤)
 - 상세 슬라이드 구성 (각 슬라이드별 핵심 메시지, 본문, 시각 요소, 발표자 노트)
 - 참고문헌, 예상 Q&A, 부록
 
 ### 후속 조치
-슬라이드 HTML 작성이 완료되면 반드시 `build-viewer.js`로 viewer.html을 생성합니다:
+슬라이드 HTML 작성 완료 후:
 ```bash
-node slides-grab/scripts/build-viewer.js --slides-dir decks/<deck-name>
+# Shadow DOM 뷰어 빌드
+node scripts/build-viewer.js --slides-dir decks/<deck-name> --mode shadow
+
+# 영상 렌더링 (TSX 변환 후)
+npx remotion render remotion/src/index.ts SlideDeck decks/<deck-name>/<deck-name>.mp4 --public-dir=remotion/public
 ```
 
 ---
@@ -66,17 +68,6 @@ node slides-grab/scripts/build-viewer.js --slides-dir decks/<deck-name>
 2. 자료 수집 (학술자료, 뉴스, 통계청 등 다양한 출처)
 3. 정보 검증 (출처 신뢰도, 교차 검증, 최신성)
 4. 결과 정리
-
-### 출력 형식
-```markdown
-# [주제] 리서치 결과
-## 개요
-## 핵심 포인트
-## 주요 통계/데이터 (출처 포함)
-## 트렌드 및 전망
-## 활용 가능한 사례
-## 참고 자료 (URL 포함)
-```
 
 ### 규칙
 - 모든 정보에 출처 URL 필수

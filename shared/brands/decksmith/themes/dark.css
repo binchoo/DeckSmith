@@ -1,0 +1,11 @@
+/* DeckSmith Anvil Dark 테마 */
+:root {
+  --bg-primary: #0F141A;      /* Steel — 강철의 어둠 */
+  --bg-secondary: #161D26;    /* 보조 배경 */
+  --bg-elevated: #232B37;     /* 카드, 강조 영역 */
+  --text-primary: #FFFFFF;
+  --text-secondary: #B4B4BB;  /* Gray 400 */
+  --accent: #00A3FF;          /* Steel Blue — 차가운 정밀함 */
+  --accent-warm: #FF6B35;     /* Ember Orange — 대장간의 불꽃 */
+  --border: #333843;          /* Gray 700 */
+}

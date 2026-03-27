@@ -3,38 +3,79 @@
 ## 왜 HTML 장표인가
 
 프레젠테이션은 오랫동안 닫힌 바이너리 포맷(PPTX, KEY)에 갇혀 있었습니다.
-이 포맷들은 특정 소프트웨어에 종속되고, 버전 관리가 어렵고, 협업이 제한적이며, 표현력에 한계가 있습니다.
-
 HTML/CSS는 이 모든 제약에서 자유롭습니다.
 
-- 텍스트 기반이므로 Git으로 버전 관리하고 diff를 볼 수 있습니다
-- 브라우저만 있으면 어디서든 열리고, URL 하나로 공유됩니다
-- CSS 애니메이션, 그라디언트, clip-path 등 PPT에서 불가능한 동적 표현이 가능합니다
-- AI 에이전트가 직접 읽고 쓸 수 있는 유일한 프레젠테이션 포맷입니다
-- S3+CDN으로 배포하면 전 세계 어디서든 밀리초 단위로 로딩됩니다
-- 필요하면 PDF, PPTX, 영상으로 역변환할 수 있습니다
-
-이 워크스페이스는 HTML을 프레젠테이션의 소스 오브 트루스(source of truth)로 삼고,
-에이전트와 사람이 함께 장표를 만들고, 검증하고, 배포하는 전체 파이프라인을 제공합니다.
+- 텍스트 기반 → Git 버전 관리, diff
+- 브라우저만 있으면 어디서든 열림, URL 하나로 공유
+- CSS 애니메이션, 그라디언트, clip-path 등 PPT 불가능한 동적 표현
+- AI 에이전트가 직접 읽고 쓸 수 있는 유일한 프레젠테이션 포맷
+- S3+CDN 배포 → 전 세계 밀리초 로딩
+- PDF, PPTX, 영상으로 역변환 가능
 
 ---
 
-이 워크스페이스는 두 개의 프로젝트를 포함합니다.
+## 제품 정체성
 
-## slides-grab (주 프로젝트)
+이 워크스페이스는 Kiro 에이전트와 사람이 함께 프레젠테이션을 만들고, 검증하고, 배포하는 e2e 파이프라인입니다.
 
-AI 에이전트 기반 프레젠테이션 프레임워크. 에이전트가 HTML/CSS로 슬라이드를 직접 작성하고, 3단계 파이프라인(Planning → Design → Export)을 통해 PDF 및 실험적 PPTX/Figma 출력을 생성합니다.
+### 지원 워크플로우
 
-핵심 철학: HTML이 디자인 언어. 에이전트가 HTML/CSS를 직접 작성하며, 프레임워크는 템플릿, 검증, 변환 도구를 제공합니다.
+| # | 워크플로우 | 관련 법령 |
+|---|-----------|----------|
+| 1 | HTML 기반 프레젠테이션 덱 제작 (Kiro 에이전트) | `agents.md` |
+| 2 | 프레젠테이션 PDF/PPTX 내보내기 | `tech.md` (주요 명령어) |
+| 3 | 프레젠테이션 콘텐츠 편집 (Kiro 에이전트) | `agents.md` |
+| 4 | 프레젠테이션 영상 제작/편집 (Remotion) | `remotion-video.md` |
+| 5 | 프레젠테이션 웹 배포 (OpenGraph 지원) | `deploy.md` |
 
-주요 기능:
-- 브라우저 기반 비주얼 에디터 (bbox 선택, 직접 텍스트 편집, 에이전트 기반 수정)
-- viewer.html 빌드 (`build-viewer.js`로 슬라이드를 iframe srcdoc 인라인하여 단일 파일 뷰어 생성)
-- CLI를 통한 PDF/PPTX/Figma 내보내기
-- 슬라이드 HTML 검증 (Playwright 기반)
-- tldraw 다이어그램 SVG 렌더링
-- 테마 및 템플릿 시스템 (로컬 오버라이드 지원)
+### e2e 파이프라인
 
-## remotion (참조 프로젝트)
+```
+Kiro 에이전트
+  ↓ slide-*.html 작성 (HTML/CSS가 소스 오브 트루스)
+  ↓ build-viewer.js --mode shadow (Shadow DOM 뷰어 빌드)
+  ↓ viewer.html (단일 파일, 에셋 인라인, CSS 애니메이션 네이티브)
+  ↓ deploy.sh (S3+CloudFront 배포)
+  → https://<domain>/<deck>/index.html
+```
 
-React를 사용한 프로그래밍 방식의 비디오 생성 프레임워크. 이 워크스페이스에는 README만 포함되어 있으며, 실제 소스 코드는 별도 저장소에 있습니다.
+### 출력 포맷
+
+| 포맷 | 도구 | 용도 |
+|------|------|------|
+| viewer.html (Shadow DOM) | build-viewer.js | 발표, 공유, 배포 |
+| PDF | Playwright 캡처 | 인쇄, 오프라인 |
+| PPTX | Playwright + pptxgenjs | 레거시 호환 |
+| MP4 | Remotion | 영상 콘텐츠 |
+
+## 핵심 구성 요소
+
+### 슬라이드 HTML (소스 오브 트루스)
+
+Kiro가 직접 작성하는 `slide-*.html` 파일. 각 슬라이드는 독립적인 HTML 문서이며, CSS 애니메이션과 인라인 스타일로 디자인됩니다.
+
+### Shadow DOM 뷰어
+
+`build-viewer.js --mode shadow`로 생성되는 단일 HTML 파일.
+- Shadow DOM으로 슬라이드 CSS 격리
+- 이미지 base64 인라인 (자기 완결적)
+- CSS 애니메이션 네이티브 동작 (iframe 없음)
+- 슬라이드 전환 시 clone-replace로 애니메이션 리트리거
+- deploy.sh와 100% 호환 (단일 파일 업로드)
+
+> iframe srcdoc 방식은 sunset 되었습니다. `--mode shadow`가 기본입니다.
+
+### Remotion (영상 출력 vertical)
+
+프레젠테이션 영상(MP4) 생성 전용. 상위 법령: `remotion-video.md`
+- Remotion Studio로 프레임 단위 편집
+- 발표 녹화본, 소셜 미디어 클립 등
+- 장표 뷰어와는 별개 파이프라인
+
+### 빌드 스크립트 (scripts/)
+
+레거시 서브모듈은 제거되었습니다. 핵심 스크립트는 `scripts/` 디렉토리에 존재합니다:
+- `build-viewer.js` — viewer.html 빌드 (Shadow DOM 모드)
+- `deck2pdf.js` — PDF 내보내기 (Playwright + pdf-lib)
+- `validate-slides.js` — Playwright 기반 슬라이드 검증
+- `deck2pptx.js` — PPTX 변환 (Playwright + pptxgenjs)

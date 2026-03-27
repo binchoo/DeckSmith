@@ -4,7 +4,7 @@
  *
  * Usage: node cli/new-deck.js <deck-name> [--mode static|motion|hybrid]
  *
- * static  → slides-grab HTML 슬라이드 전용 (기본값)
+ * static  → HTML 슬라이드 전용 (기본값)
  * motion  → Remotion 영상 프레젠테이션 전용
  * hybrid  → 양쪽 모두 (HTML 슬라이드 + 모션 영상 소스)
  */
@@ -33,7 +33,7 @@ writeFileSync(join(root, 'deck.json'), JSON.stringify({
   animations: true,
 }, null, 2) + '\n');
 
-// static / hybrid → slides-grab 슬라이드
+// static / hybrid → HTML 슬라이드
 if (mode !== 'motion') {
   const cover = `<!DOCTYPE html>
 <html>

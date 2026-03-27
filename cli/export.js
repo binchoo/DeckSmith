@@ -7,7 +7,7 @@
  *   node cli/export.js <deck-name> --format pptx
  *   node cli/export.js <deck-name> --format video   (Remotion)
  *
- * slides-grab / remotion CLI를 적절히 위임.
+ * DeckSmith 내부 스크립트 / remotion CLI를 적절히 위임.
  */
 import { execSync } from 'child_process';
 import { join, resolve } from 'path';
@@ -31,10 +31,10 @@ const run = cmd => { console.log(`$ ${cmd}`); execSync(cmd, { stdio: 'inherit' }
 
 switch (format) {
   case 'pdf':
-    run(`npx slides-grab pdf --slides-dir ${deckDir} --output ${deckDir}/${name}.pdf`);
+    run(`node scripts/deck2pdf.js --slides-dir ${deckDir} --output ${deckDir}/${name}.pdf`);
     break;
   case 'pptx':
-    run(`npx slides-grab convert --slides-dir ${deckDir} --output ${deckDir}/${name}.pptx`);
+    run(`node scripts/deck2pptx.js --slides-dir ${deckDir} --output ${deckDir}/${name}.pptx`);
     break;
   case 'video':
     if (!existsSync(join(deckDir, 'motion'))) {

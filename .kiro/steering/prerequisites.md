@@ -38,14 +38,14 @@
 |------|----------|----------|------|
 | Node.js | >= 18 | `node -v` | ES Modules, `node:test` 내장 테스트 러너 사용 |
 | npm | >= 9 | `npm -v` | workspaces 지원 필요 |
-| npx | (npm 동봉) | `npx -v` | Playwright, slides-grab CLI 실행에 사용 |
+| npx | (npm 동봉) | `npx -v` | Playwright, Remotion CLI 실행에 사용 |
 | Git | >= 2.x | `git --version` | 버전 관리, 클론 |
 
 ### 초기 설정
 
 ```bash
-git clone <repo-url> slide-tools
-cd slide-tools
+git clone <repo-url> decksmith
+cd decksmith
 npm ci                    # 루트 + workspaces 의존성 설치
 ```
 
@@ -92,11 +92,12 @@ node -v && npm -v && git --version && npx playwright --version && aws --version
 
 | 기능 | Layer 0 | Layer 1 | Layer 2 | Layer 3 | Layer 4 |
 |------|---------|---------|---------|---------|---------|
-| 슬라이드 HTML 수동 작성 | ✅ | ✅ | — | — | — |
-| viewer.html 빌드 | ✅ | ✅ | — | — | — |
-| 슬라이드 검증 (`npm run validate`) | ✅ | ✅ | ✅ | — | — |
+| 슬라이드 HTML 작성 | ✅ | ✅ | — | — | ✅ |
+| viewer.html 빌드 (Shadow DOM) | ✅ | ✅ | — | — | — |
+| 슬라이드 검증 | ✅ | ✅ | ✅ | — | — |
 | PDF 내보내기 | ✅ | ✅ | ✅ | — | — |
-| PPTX 내보내기 | ✅ | ✅ | — | — | — |
+| PPTX 내보내기 | ✅ | ✅ | ✅ | — | — |
 | S3+CF 배포 | ✅ | ✅ | ✅ | ✅ | — |
-| 에이전트 자동 슬라이드 생성 | ✅ | ✅ | ✅ | — | ✅ |
-| 에이전트 자동 배포 | ✅ | ✅ | ✅ | ✅ | ✅ |
+| 영상 렌더링 (Remotion) | ✅ | ✅ | — | — | — |
+| Remotion Studio | ✅ | ✅ | — | — | — |
+| 에이전트 e2e (작성→빌드→배포) | ✅ | ✅ | ✅ | ✅ | ✅ |

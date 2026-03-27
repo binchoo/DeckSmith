@@ -1,6 +1,6 @@
 # 이슈 레포트 — 2026-03-27
 
-덱: `kiro-fcd-korean` / 프레임워크: `slides-grab`
+덱: `kiro-fcd-korean` / 프레임워크: `DeckSmith`
 
 ---
 
@@ -8,7 +8,7 @@
 
 **현상**: `devcraft-running-phase` 덱에는 `viewer.html`이 있으나 `kiro-fcd-korean` 덱에는 없었음. structure.md 정책 문서에도 viewer.html 항목이 빠져 있었음.
 
-**해결**: `build-viewer.js`로 생성. structure.md, product.md, slides-grab-agents.md에 viewer.html 관련 정책 보충.
+**해결**: `build-viewer.js`로 생성. structure.md, product.md, agents.md에 viewer.html 관련 정책 보충.
 
 ---
 

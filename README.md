@@ -1,185 +1,209 @@
-# slide-tools
+# DeckSmith
 
-HTML 기반 프레젠테이션 프레임워크. 에이전트와 사람이 함께 슬라이드를 만들고, 검증하고, 웹에 배포합니다.
+<p align="center">
+  <img src="shared/brands/decksmith/assets/logos/decksmith-logo-dark.png" alt="DeckSmith Logo" width="120">
+</p>
 
-## 왜 HTML 장표인가
+AI 에이전트와 사람이 함께 프레젠테이션을 제작하고, 검증하고, 배포하는 end-to-end 파이프라인입니다.
+각 슬라이드는 독립된 HTML/CSS 문서로 작성되며, 이것이 모든 출력 포맷의 소스 오브 트루스가 됩니다.
+브라우저에서 바로 발표하실 수 있고, PDF, PPTX, MP4로 내보내실 수 있으며, S3+CloudFront CDN에 한 번에 배포하실 수 있습니다.
 
-프레젠테이션은 오랫동안 닫힌 바이너리 포맷(PPTX, KEY)에 갇혀 있었습니다. 이 포맷들은 특정 소프트웨어에 종속되고, 버전 관리가 어렵고, 협업이 제한적이며, 표현력에 한계가 있습니다.
+| Dark theme | Light theme (CDN) | Remotion Studio |
+|:---:|:---:|:---:|
+| ![Dark](docs/viral-deck-dark-cover.png) | ![Light](docs/viral-deck-light-cover-deployed.png) | ![Studio](docs/viral-studio-cover.png) |
 
-HTML/CSS는 이 모든 제약에서 자유롭습니다.
+| Dark cards | Light cards | Studio timeline |
+|:---:|:---:|:---:|
+| ![Dark cards](docs/viral-deck-dark-cards.png) | ![Light cards](docs/viral-deck-light-cards.png) | ![Studio cards](docs/viral-studio-cards.png) |
 
-- **버전 관리**: 텍스트 기반이므로 Git으로 diff를 보고 PR을 올릴 수 있습니다
-- **접근성**: 브라우저만 있으면 어디서든 열리고, URL 하나로 공유됩니다
-- **표현력**: CSS 애니메이션, 그라디언트, clip-path 등 PPT에서 불가능한 동적 표현이 가능합니다
-- **에이전트 친화**: AI 에이전트가 직접 읽고 쓸 수 있는 유일한 프레젠테이션 포맷입니다
-- **배포**: S3+CDN으로 배포하면 전 세계 어디서든 밀리초 단위로 로딩됩니다
-- **역변환**: 필요하면 PDF, PPTX로 내보낼 수 있습니다
+### DeckSmith FCD — 이 도구가 스스로 만든 자기소개 덱
 
-이 워크스페이스는 HTML을 프레젠테이션의 소스 오브 트루스(source of truth)로 삼고, 에이전트와 사람이 함께 장표를 만들고, 검증하고, 배포하는 전체 파이프라인을 제공합니다.
+> [https://d1m0s0nu5k3s68.cloudfront.net/decksmith-fcd/index.html](https://d1m0s0nu5k3s68.cloudfront.net/decksmith-fcd/index.html)
+
+### 예제 덱
+
+| 덱 | 테마 | 링크 |
+|----|------|------|
+| Kiro FCD (Korean) | Dark | [보기](https://d1m0s0nu5k3s68.cloudfront.net/kiro-fcd-korean/index.html) |
+| Kiro FCD (Korean Bright) | Light | [보기](https://d1m0s0nu5k3s68.cloudfront.net/kiro-fcd-korean-bright/index.html) |
+
+## 파이프라인
+
+```
+slide-*.html → build-viewer.js → viewer.html → deploy.sh → CDN
+                                      ↓
+                              deck2pdf.js → PDF
+                              deck2pptx.js → PPTX
+                              remotion render → MP4
+```
+
+## 빠른 시작
+
+```bash
+git clone git@github.com:binchoo/DeckSmith.git && cd DeckSmith
+npm ci && npx playwright install chromium
+
+npm run deck:new -- my-talk                                          # 새 덱
+node scripts/build-viewer.js --slides-dir decks/my-talk --mode shadow # 뷰어 빌드
+npm run deck:export -- my-talk --format pdf                           # PDF
+./deploy/awscf/deploy.sh my-talk <instance>                           # CDN 배포
+```
+
+## 규범 체계
+
+2계층 거버넌스. 상위 법령이 인터페이스를 정의하고, 하위 시행령이 구현합니다.
+
+```
+.kiro/steering/           상위 법령 — 에이전트가 항상 참조
+shared/brands/<brand>/    하위 시행령 — 브랜드별 구현
+deploy/<provider>/        하위 시행령 — 배포 프로바이더별 구현
+```
+
+상위 법령:
+
+| 파일 | 역할 |
+|------|------|
+| `product.md` | 제품 정체성, e2e 파이프라인 |
+| `structure.md` | 워크스페이스 구조, CLI, 애니메이션 |
+| `tech.md` | 기술 스택, 의존성 |
+| `prerequisites.md` | 전제 조건 (Layer 0~4) |
+| `agents.md` | 에이전트 역할 및 수행 절차 |
+| `brand-design.md` | 브랜드 폴더 규약, 필수 섹션 10개, 테마 CSS 변수 7개 |
+| `visual-qa.md` | 비주얼 QA 3축 체크리스트 |
+| `deploy.md` | 배포 프로토콜, OG, 캐시 무효화 |
+| `remotion-video.md` | 영상 제작 |
+| `remotion-skills.md` | Remotion TSX 가이드 |
+
+하위 시행령:
+
+| 경로 | 구현 대상 |
+|------|----------|
+| `shared/brands/aws/` | AWS 브랜드 (색상, 타이포, 로고, 패턴 등) |
+| `shared/brands/decksmith/` | DeckSmith 자체 브랜드 |
+| `deploy/awscf/` | S3 + CloudFront 배포 |
+
+새 브랜드 추가: `shared/brands/<name>/` 생성 → `guide/brand-design.md` (10개 섹션) + `themes/dark.css` (7개 CSS 변수) + `assets/logos/` 구현.
+
+## 구조
+
+```
+DeckSmith/
+├── .kiro/steering/       상위 법령
+├── cli/                  CLI (new-deck, preview, export)
+├── scripts/              빌드 (viewer, pdf, pptx, validate)
+├── decks/                덱 (.gitignore)
+├── shared/
+│   ├── animations/       CSS 애니메이션
+│   └── brands/           하위 시행령 (aws, decksmith)
+├── templates/            슬라이드 템플릿
+├── deploy/awscf/         하위 시행령 (S3+CF)
+└── remotion/             영상 (Remotion)
+```
+
+## 파이프라인
+
+```
+slide-*.html → build-viewer.js → viewer.html → deploy.sh → CDN
+                                      ↓
+                              deck2pdf.js → PDF
+                              deck2pptx.js → PPTX
+                              remotion render → MP4
+```
+
+각 슬라이드는 720pt × 405pt (16:9) 캔버스의 독립된 HTML 문서입니다.
+`build-viewer.js`가 이들을 Shadow DOM 기반 단일 파일(`viewer.html`)로 조립하며, 모든 이미지는 base64로 인라인됩니다.
+이 파일 하나를 S3에 업로드하면 CloudFront CDN을 통해 전 세계에 배포됩니다.
+
+## 빠른 시작
+
+```bash
+git clone git@github.com:binchoo/DeckSmith.git && cd DeckSmith
+npm ci && npx playwright install chromium
+```
+
+```bash
+npm run deck:new -- my-talk                                            # 새 덱 생성
+node scripts/build-viewer.js --slides-dir decks/my-talk --mode shadow  # 뷰어 빌드
+npm run deck:export -- my-talk --format pdf                            # PDF 내보내기
+./deploy/awscf/deploy.sh my-talk <instance>                            # CDN 배포
+```
+
+Remotion을 사용한 영상 렌더링도 지원합니다.
+
+```bash
+npx remotion render remotion/src/index.ts SlideDeck out/deck.mp4 --public-dir=remotion/public
+```
+
+## 규범 체계
+
+DeckSmith는 2계층 거버넌스 구조를 사용합니다. 상위 법령이 인터페이스를 정의하고, 하위 시행령이 이를 구현합니다.
+
+```
+.kiro/steering/           상위 법령 — 에이전트가 항상 참조하는 프로토콜
+shared/brands/<brand>/    하위 시행령 — 브랜드별 구현체
+deploy/<provider>/        하위 시행령 — 배포 프로바이더별 구현체
+```
+
+상위 법령은 `.kiro/steering/`에 위치하며, 에이전트가 작업을 시작할 때 항상 참조합니다.
+하위 시행령은 해당 구현체 디렉토리 안에 위치하며, 에이전트가 특정 브랜드나 배포 대상을 다룰 때만 참조합니다.
+
+예를 들어, 에이전트가 AWS 브랜드 덱을 만들 때 `brand-design.md`(상위)에서 "브랜드 가이드는 10개 섹션을 포함해야 한다"는 규칙을 읽고, `shared/brands/aws/guide/brand-design.md`(하위)에서 구체적인 색상, 타이포그래피, 로고 규칙을 가져옵니다.
+
+새 브랜드를 추가하려면 `shared/brands/<name>/` 디렉토리를 생성하고, 상위 법령이 정한 인터페이스(10개 필수 섹션, 7개 테마 CSS 변수, 로고 에셋)를 구현하면 됩니다.
+
+### 상위 법령
+
+| 파일 | 역할 |
+|------|------|
+| `product.md` | 제품 정체성, 워크플로우, e2e 파이프라인 정의 |
+| `structure.md` | 워크스페이스 구조, CLI 명령어, 애니메이션 카탈로그 |
+| `tech.md` | 기술 스택, 의존성, 환경 변수 규칙 |
+| `prerequisites.md` | 전제 조건 (Layer 0~4 계층 구조) |
+| `agents.md` | 에이전트 역할 (Organizer, Research) 및 수행 절차 |
+| `brand-design.md` | 브랜드 폴더 규약, 필수 섹션 10개, 테마 CSS 변수 7개 |
+| `visual-qa.md` | 비주얼 QA 3축 (브랜딩, 색감, 접근성) 체크리스트 |
+| `deploy.md` | 배포 프로토콜, OG 메타태그, 캐시 무효화 규칙 |
+| `remotion-video.md` | 영상 제작 법령 |
+| `remotion-skills.md` | Remotion TSX 작성 가이드 |
+
+### 하위 시행령
+
+| 경로 | 구현 대상 |
+|------|----------|
+| `shared/brands/aws/` | AWS 브랜드 (색상, 타이포, 로고, 패턴 등 10개 섹션) |
+| `shared/brands/decksmith/` | DeckSmith 자체 브랜드 |
+| `deploy/awscf/` | S3 + CloudFront 배포 프로바이더 |
+
+## 워크스페이스 구조
+
+```
+DeckSmith/
+├── .kiro/steering/       상위 법령 (에이전트가 항상 참조)
+├── cli/                  통합 CLI (new-deck, preview, export)
+├── scripts/              빌드 스크립트 (viewer, pdf, pptx, validate)
+├── decks/                프레젠테이션 덱 (프로젝트별, .gitignore)
+├── shared/
+│   ├── animations/       CSS 애니메이션 라이브러리 (12개 클래스 + 딜레이 헬퍼)
+│   └── brands/           하위 시행령 (브랜드별 가이드, 테마, 에셋)
+│       ├── aws/          AWS 브랜드
+│       └── decksmith/    DeckSmith 자체 브랜드
+├── templates/            슬라이드 템플릿
+├── deploy/
+│   └── awscf/            하위 시행령 (S3 + CloudFront 배포)
+└── remotion/             영상 출력 (Remotion 4.x)
+```
 
 ## 전제 조건
 
 | 계층 | 항목 | 용도 |
 |------|------|------|
-| 런타임 | Node.js >= 18, npm, Git | 빌드, 의존성 관리 |
-| 브라우저 자동화 | Playwright Chromium | 슬라이드 검증, PDF 캡처 |
-| 클라우드 CLI | AWS CLI v2 (배포 시) | S3 업로드, CloudFront 무효화 |
+| 런타임 | Node.js >= 18, npm >= 9, Git | 빌드 및 의존성 관리 |
+| 브라우저 자동화 | Playwright Chromium | 슬라이드 검증, PDF 캡처, OG 썸네일 |
+| 클라우드 CLI | AWS CLI v2 (배포 시에만 필요) | S3 업로드, CloudFront 무효화 |
 | 에이전트 | Kiro 또는 호환 에이전트 IDE (선택) | 자동 슬라이드 생성 |
-
-```bash
-git clone <repo-url> slide-tools
-cd slide-tools
-npm ci
-npx playwright install chromium
-```
 
 자세한 내용은 `.kiro/steering/prerequisites.md`를 참조하세요.
 
-## 워크스페이스 구조
-
-```
-slide-tools/
-├── .kiro/steering/       ← 법령 체계 (아래 "거버넌스" 참조)
-├── cli/                  통합 CLI
-├── decks/                프레젠테이션 덱 (프로젝트별 디렉토리)
-│   └── <deck-name>/
-│       ├── deck.json     메타데이터
-│       ├── slide-*.html  슬라이드 HTML
-│       ├── viewer.html   뷰어 (build-viewer.js로 생성)
-│       └── assets/       이미지, SVG 등
-├── shared/               공유 리소스
-│   ├── animations/       CSS 애니메이션 라이브러리
-│   └── brands/           브랜드 가이드, 테마, 로고
-├── deploy/               배포 프로바이더
-│   └── awscf/            S3 + CloudFront 배포
-├── slides-grab/          HTML 슬라이드 프레임워크
-└── docs/                 이슈 리포트 등
-```
-
-## 사용법
-
-### 새 덱 만들기
-
-```bash
-npm run deck:new -- my-talk
-```
-
-`decks/my-talk/` 디렉토리가 생성됩니다. `slide-01.html`부터 작성을 시작하세요.
-
-### 슬라이드 작성
-
-각 슬라이드는 독립된 HTML 파일입니다. 720pt × 405pt (16:9) 캔버스에 자유롭게 디자인합니다.
-
-```html
-<!DOCTYPE html>
-<html>
-<head>
-  <link rel="stylesheet" href="../../shared/animations/index.css">
-  <style>
-    body {
-      width: 720pt; height: 405pt;
-      font-family: 'Amazon Ember Display', sans-serif;
-      background: #0F141A;
-    }
-  </style>
-</head>
-<body>
-  <h1 class="anim-up">Hello, slides</h1>
-</body>
-</html>
-```
-
-### 뷰어 빌드
-
-슬라이드를 작성하거나 수정한 후, 뷰어를 빌드합니다.
-
-```bash
-node slides-grab/scripts/build-viewer.js --slides-dir decks/my-talk
-```
-
-`viewer.html`이 생성됩니다. 브라우저에서 열면 슬라이드를 넘기며 볼 수 있습니다. 키보드 화살표, 터치 스와이프, 드롭다운 네비게이션을 지원합니다.
-
-### 슬라이드 검증
-
-```bash
-npm run validate --prefix slides-grab -- --slides-dir decks/my-talk
-```
-
-Playwright로 각 슬라이드를 렌더링하여 이미지 경로, 레이아웃 문제 등을 자동 검증합니다.
-
-### PDF 내보내기
-
-```bash
-npm run deck:export -- my-talk --format pdf
-```
-
-### 웹 배포
-
-S3 + CloudFront로 배포합니다. 배포 인스턴스 설정이 필요합니다.
-
-```bash
-# 인스턴스 설정 (최초 1회)
-# deploy/awscf/instances/<name>/config.toml 생성
-
-# 배포
-./deploy/awscf/deploy.sh my-talk <instance-name>
-```
-
-배포 스크립트는 다음을 자동으로 수행합니다.
-- 슬라이드 HTML의 에셋 경로 리라이트
-- OG 메타태그 삽입 (SNS 공유 썸네일)
-- S3 업로드 + CloudFront 캐시 무효화 (개별 경로 기반)
-
-## 브랜딩
-
-`shared/brands/` 디렉토리에 브랜드별 가이드, 테마, 로고가 있습니다.
-
-```
-shared/brands/aws/
-├── guide/brand-design.md   브랜드 디자인 가이드
-├── themes/dark.css         다크 테마 CSS 변수
-├── themes/light.css        라이트 테마 CSS 변수
-└── assets/logos/            로고 SVG
-```
-
-슬라이드에서 테마를 적용하려면 CSS 변수를 참조하세요. 브랜드 가이드는 색상, 타이포그래피, 로고 배치, 데이터 시각화 등의 규칙을 정의합니다.
-
-## AI 에이전트와 함께 사용하기
-
-이 워크스페이스는 Kiro와 같은 에이전트 IDE에서 사용하도록 설계되었습니다.
-
-`.kiro/steering/` 디렉토리의 법령 파일들이 에이전트의 행동을 안내합니다. 에이전트에게 "새 프레젠테이션을 만들어줘"라고 요청하면, 법령 체계에 따라 리서치 → 구조 설계 → HTML 슬라이드 작성 → 뷰어 빌드 → 배포까지 수행합니다.
-
-에이전트가 슬라이드를 작성할 때 참조하는 주요 법령:
-- `brand-design.md` — 브랜드 색상, 폰트, 로고 규칙
-- `structure.md` — 워크스페이스 구조, 애니메이션 사용법
-- `slides-grab-agents.md` — 리서치/구조 정리 에이전트 역할 정의
-- `deploy.md` — 배포 프로토콜
-
-## 거버넌스: 법령 체계
-
-이 워크스페이스는 2계층 거버넌스 구조를 사용합니다.
-
-```
-.kiro/steering/           ← 상위 법령 (프로토콜)
-deploy/awscf/README.md    ← 하위 시행령 (프로바이더별 구현)
-```
-
-**상위 법령** (`.kiro/steering/`)은 "무엇을 해야 하는가"를 정의합니다. 예를 들어 `deploy.md`는 "CDN 캐시 무효화 시 와일드카드를 사용하지 않는다"는 원칙을 선언합니다.
-
-**하위 시행령** (각 퍼실리티 디렉토리의 `README.md`)은 "어떻게 구현하는가"를 정의합니다. 예를 들어 `deploy/awscf/README.md`는 "스테이징 디렉토리의 파일 목록을 `find`로 수집하여 개별 경로만 무효화한다"는 구체적 구현을 기술합니다.
-
-| 법령 | 역할 |
-|------|------|
-| `prerequisites.md` | 전제 조건 (Layer 0~4) |
-| `product.md` | 프로젝트 개요, 철학 |
-| `structure.md` | 워크스페이스 구조, CLI, 애니메이션 |
-| `tech.md` | 기술 스택, 테스트, 환경 변수 |
-| `deploy.md` | 배포 프로토콜 (수동 포함) |
-| `brand-design.md` | 브랜드 디자인 가이드 |
-| `slides-grab-agents.md` | 에이전트 역할 정의 |
-| `visual-qa.md` | 비주얼 QA 체크리스트 |
-
 ## 라이선스
 
-내부 사용 전용.
+이 프로젝트는 [MIT License](LICENSE)에 따라 배포됩니다.
